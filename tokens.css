@@ -1,0 +1,107 @@
+/* WizCommerce foundations — token layer.
+   Names map 1:1 to the future MUI theme. Do not add tokens here without a decision;
+   unresolved values are marked "palette exception" at their use site. */
+
+:root {
+  /* ── background ─────────────────────────────────────────────── */
+  --bg-canvas:      #FAFAF9;
+  --bg-surface:     #FFFFFF;
+  --bg-muted:       #F5F5F4;
+  --bg-hover:       #F0F0EF;
+  --bg-selected:    #EBEBE9;
+  --bg-bold:        #040404;
+  --bg-bold-hover:  #333333;
+
+  /* ── border ─────────────────────────────────────────────────── */
+  --border-hairline: #EBEBE9;
+  --border-default:  #E2E2E0;
+  --border-strong:   #C4C4C2;
+  --border-focus:    #B94100;
+
+  /* ── text ───────────────────────────────────────────────────── */
+  --text-primary:   #0A0A0A;
+  --text-secondary: #6B6B6B;
+  --text-tertiary:  #9B9B98;
+  --text-inverse:   #FFFFFF;
+
+  /* ── brand ──────────────────────────────────────────────────── */
+  --primary-main: #FD691F;   /* SELECTION / active nav / active tab. Never a button fill. */
+  --primary-bg:   #F1E1CD;
+
+  /* ── semantic ───────────────────────────────────────────────── */
+  --success-bg:   #B9E3D2;
+  --success-main: #49A479;
+  --success-dark: #146A47;
+
+  --warning-bg:   #FFF8E6;
+  --warning-main: #D49800;
+  --warning-dark: #A67600;
+
+  --error-bg:   #FFEAEA;
+  --error-main: #F03D3D;
+  --error-dark: #A81414;
+
+  --info-bg:   #EFF6F7;   /* integration-managed state */
+  --info-main: #4BBED1;
+  --info-dark: #267582;
+
+  /* ── shape ──────────────────────────────────────────────────── */
+  --radius-xs: 2px;   /* nested: inputs in cards, chips, badges, cells */
+  --radius-sm: 4px;   /* outer: cards, panels, standalone buttons, nav items */
+  --radius-lg: 12px;  /* floating only: drawers, sheets, popovers, modals */
+
+  /* ── spacing (4 / 8 / 12 / 16 / 24 / 32 / 40 / 48 / 64) ─────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  40px;
+  --space-8:  48px;
+  --space-9:  56px;
+  --space-10: 64px;
+
+  /* ── type ───────────────────────────────────────────────────── */
+  --font-ui:   'General Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ── base ─────────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button, input, textarea, select { font-family: inherit; }
+
+/* Internal names, SKUs, expressions, document numbers.
+   Load-bearing: marks a string as a system contract, not a caption. */
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.25px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Every numeric column and money value. */
+.num { font-variant-numeric: tabular-nums; }
+
+/* ── focus ────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* ── scrollbars ───────────────────────────────────────────────── */
+.scr::-webkit-scrollbar { width: var(--space-2); height: var(--space-2); }
+.scr::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: var(--radius-sm);
+}
